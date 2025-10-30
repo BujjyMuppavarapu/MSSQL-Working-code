@@ -21,22 +21,13 @@ mcp = FastMCP("MSSQL MCP Server")
 def mssql_query_tool(query: str, params: Optional[List[Any]] = None):
     return run_query(query, params)
 
-# @mcp.tool()
-# def mssql_insert_tool(table: str, data: Dict[str, Any]):
-#     return insert_row(table, data)
+
 
 @mcp.tool()
 def mssql_insert_tool(table: str, data):
     print(f"🟩 Raw data received from MCP: {repr(data)}")
     return insert_row(table, data)
 
-# @mcp.tool()
-# def mssql_update_tool(table: str, data: Dict[str, Any], condition: Dict[str, Any]):
-#     return update_row(table, data, condition)
-
-# @mcp.tool()
-# def mssql_delete_tool(table: str, condition: Dict[str, Any]):
-#     return delete_row(table, condition)
 
 @mcp.tool()
 def mssql_update_tool(table: str, data, condition):
@@ -58,3 +49,4 @@ if __name__ == "__main__":
     print("🚀 Realtime MSSQL MCP Server running at http://127.0.0.1:8080")
     # Run the MCP server directly
     mcp.run(transport="http", host="127.0.0.1", port=8080)
+
